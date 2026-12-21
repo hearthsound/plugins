@@ -37,7 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: https://hearthsound.github.io/plugins/
+      url: https://plugins.hearthsound.app/
     permissions:
       contents: read
       pages: write
