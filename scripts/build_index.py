@@ -284,6 +284,13 @@ def build_version(
         "changelog": (release.get("body") or "").strip(),
         "permissions": permissions_of(manifest),
     }
+    if "minServerVersion" in manifest:
+        minimum = manifest["minServerVersion"]
+        if not isinstance(minimum, str) or semver_key(minimum) is None:
+            raise BuildError(
+                f"{entry.repo} {version}: minServerVersion {minimum!r} is not a SemVer version"
+            )
+        version_entry["minServerVersion"] = minimum
     return version_entry, manifest
 
 
@@ -434,6 +441,10 @@ def validate_index(doc: Any, config: Config) -> None:
                    f"{plugin_id} {number}: publishedAt must be an RFC 3339 UTC timestamp")
             expect(isinstance(version.get("changelog"), str),
                    f"{plugin_id} {number}: changelog must be a string")
+            if "minServerVersion" in version:
+                minimum = version["minServerVersion"]
+                expect(isinstance(minimum, str) and semver_key(minimum) is not None,
+                       f"{plugin_id} {number}: minServerVersion must be a SemVer version")
             permissions = version.get("permissions")
             expect(isinstance(permissions, dict), f"{plugin_id} {number}: permissions must be an object")
             for key, value in permissions.items():
