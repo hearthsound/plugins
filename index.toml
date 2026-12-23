@@ -4,4 +4,5 @@ supportedApis = [
   "hearthsound:plugin@0.3.0",
   "hearthsound:plugin@0.4.0",
   "hearthsound:plugin@0.5.0",
+  "hearthsound:plugin@0.6.0"
 ]
