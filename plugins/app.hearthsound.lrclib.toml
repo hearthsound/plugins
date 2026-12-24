@@ -1,0 +1,3 @@
+id = "app.hearthsound.lrclib"
+repo = "hearthsound/plugin-lrclib"
+tag_pattern = "v{version}"
