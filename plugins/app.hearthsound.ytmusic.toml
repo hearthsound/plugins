@@ -1,0 +1,3 @@
+id = "app.hearthsound.ytmusic"
+repo = "hearthsound/plugin-ytmusic"
+tag_pattern = "v{version}"
